@@ -46,12 +46,10 @@ final class Http
         $raw = curl_exec($ch);
         if ($raw === false) {
             $message = curl_error($ch);
-            curl_close($ch);
             throw new \RuntimeException($message !== '' ? $message : '请求失败');
         }
 
         $status = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
-        curl_close($ch);
 
         return ['status' => $status, 'body' => json_decode((string)$raw, true), 'raw' => (string)$raw];
     }
