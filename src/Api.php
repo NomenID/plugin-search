@@ -20,7 +20,11 @@ final class Api
 {
     public static function boot(): void
     {
-        CoreApi::list('search', [self::class, 'run'], 'public', '搜索已发布的页面（q / page / limit）');
+        CoreApi::list('search', [self::class, 'run'], 'public', 'Search published pages (q / page / limit)', [
+            'q' => 'Search query',
+            'page' => 'Page number, starting at 1 (default 1)',
+            'limit' => 'Results per page (1-50, default 10)',
+        ]);
     }
 
     public static function run(array $params): array
